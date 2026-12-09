@@ -45,8 +45,7 @@ window.AB04_CLOUD_CONFIG = {
 
 ---
 
-## Datos de Acceso Inicial como Administrador
+## Acceso al Panel de Administrador
 
-- Haz clic en el botón **Admin** (candado) arriba a la derecha.
-- **PIN por defecto:** `1234` *(cámbialo de inmediato en la pestaña **Tasa BCV y Tienda**)*.
+- Haz clic en el botón **Admin** (candado) arriba a la derecha e ingresa tu contraseña de administrador (puedes actualizarla cuando quieras en la pestaña **Tasa BCV y Tienda**).
 - Configura allí tu **número de WhatsApp**, tus **datos de Pago Móvil**, el **costo de Delivery** y actualiza la **Tasa BCV** con un clic.
