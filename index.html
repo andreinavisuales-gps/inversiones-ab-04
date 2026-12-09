@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Inversiones A&B 04 — Bodega Online Guarenas & Guatire</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 90'%3E%3Cpath d='M86 45 L97 12 H112 L109 20 H102 L91 53 Z' fill='%2320A43A'/%3E%3Cpath d='M43 20 H53 L36 61 H29 C25 61 24 58 26 54 Z' fill='%2320A43A'/%3E%3Cpath d='M50 22 L66 61 H57 L53 51 H39 L43 43 H50 L46 33 Z' fill='%2320549F'/%3E%3Cpath d='M56 20 H77 C85 20 88 26 85 33 C84 36 81 38 78 39 C84 41 88 47 86 54 C84 59 79 61 71 61 H69 Z' fill='%2320549F'/%3E%3Ccircle cx='44' cy='73' r='6.5' fill='%2320549F'/%3E%3Ccircle cx='71' cy='73' r='6.5' fill='%2320549F'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Leaflet CSS for Guarenas - Guatire interactive GPS map -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Top Announcement Bar -->
+  <div class="top-banner">
+    <span>Bodega Online <strong id="banner-store-name">Inversiones A&B 04</strong> - ¡Tu pedido a domicilio rápido y fácil!</span>
+    <span class="bcv-pill" id="header-bcv-pill" title="Tasa oficial del Banco Central de Venezuela">
+      BCV: <strong id="header-bcv-rate">Bs. 0,00</strong>
+    </span>
+  </div>
+
+  <!-- Main Header -->
+  <header class="main-header">
+    <div class="header-container">
+      <!-- Brand Logo (Exact Inversiones A&B 04 Original Logo) -->
+      <a href="#" class="brand-logo" id="logo-home-btn" aria-label="Inicio Inversiones A&B 04">
+        <div class="logo-original-wrap">
+          <svg class="logo-cart-ab-svg" viewBox="0 0 124 86" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <!-- Green cart handle on right (behind B, separated by B's white outer stroke) -->
+            <path d="M81 47 L95 10 C96 8 98 7 101 7 H116 L112.5 17 H103 L91 52 Z" fill="#20A43A"/>
+            <!-- Blue B with white outer separation stroke -->
+            <path d="M56 18 H81 C87 18 90 23.5 88 30.5 C86.8 34.5 83.5 37 79.5 38.5 C86 40.5 90.5 46.5 88.5 54 C86.5 60 81 62 73 62 H69 Z" fill="#20549F" stroke="#FFFFFF" stroke-width="3.2" stroke-linejoin="round"/>
+            <!-- Crisp inner white cutouts of B -->
+            <path d="M64.5 25.5 H75 C78 25.5 79.5 28 78.5 31 C77.5 33.5 75 34.5 71.5 34.5 H67 Z" fill="#FFFFFF"/>
+            <path d="M69 42.5 H77.5 C81 42.5 82.5 46 81.2 49.8 C80 53.5 77 54.5 72.5 54.5 Z" fill="#FFFFFF"/>
+            <!-- Blue right leg & crossbar of A -->
+            <path d="M46 19 L52 19 L65 62 H55.5 L52.5 52.5 H36.5 L40 44 H49.5 L45 30 Z" fill="#20549F"/>
+            <!-- Green left leg of A -->
+            <path d="M42.5 18 H51.5 L33.5 62 H26 C22.8 62 21.8 59.2 23.5 55.5 L40 20 C40.8 18.6 41.6 18 42.5 18 Z" fill="#20A43A"/>
+            <!-- Two blue shopping cart wheels -->
+            <circle cx="43" cy="74" r="6.3" fill="#20549F"/>
+            <circle cx="73" cy="74" r="6.3" fill="#20549F"/>
+          </svg>
+          <div class="logo-stacked-text">
+            <span class="logo-title-inv">INVERSIONES</span>
+            <span class="logo-title-ab">A&amp;B 04</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- Search + Categories -->
+      <div class="header-center">
+        <div class="search-box">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/>
+          </svg>
+          <input
+            type="text"
+            id="search-input"
+            placeholder="¿Qué buscas hoy? Harina, refresco, galletas..."
+            autocomplete="off"
+          />
+          <button type="button" id="clear-search-btn" class="clear-search hidden" title="Limpiar búsqueda">&times;</button>
+        </div>
+
+        <nav class="category-nav" id="category-nav" aria-label="Categorías de productos">
+          <button type="button" class="cat-btn active" data-category="Todos">
+            <span class="cat-icon">🛒</span> Todo
+          </button>
+          <button type="button" class="cat-btn" data-category="Víveres">
+            <span class="cat-icon">🛍️</span> Víveres
+          </button>
+          <button type="button" class="cat-btn" data-category="Confitería">
+            <span class="cat-icon">🍬</span> Confitería
+          </button>
+          <button type="button" class="cat-btn" data-category="Bebidas">
+            <span class="cat-icon">🥤</span> Bebidas
+          </button>
+          <button type="button" class="cat-btn" data-category="Combos / Ofertas">
+            <span class="cat-icon">🎁</span> Combos / Ofertas
+          </button>
+          <button type="button" class="cat-btn" data-category="Lácteos">
+            <span class="cat-icon">🥛</span> Lácteos
+          </button>
+        </nav>
+      </div>
+
+      <!-- Right Actions: Account, Admin, Cart -->
+      <div class="header-actions">
+        <button type="button" class="account-btn" id="open-account-btn" title="Registro fácil o perfil de cliente">
+          <span class="account-avatar-slot" id="header-avatar-slot">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/>
+            </svg>
+          </span>
+          <span class="account-label" id="header-account-label">Mi Cuenta</span>
+        </button>
+
+        <button type="button" class="icon-action-btn" id="open-admin-btn" title="Panel de Administrador">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+          </svg>
+          <span class="admin-badge-text">Admin</span>
+        </button>
+
+        <button type="button" class="cart-header-btn" id="scroll-to-cart-btn" title="Ver Carrito de Compras">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/>
+            <path d="M1 1h4l2.68 13.39a2 2 0 002 1.61h9.72a2 2 0 002-1.61L23 6H6"/>
+          </svg>
+          <span class="cart-count-badge" id="header-cart-badge">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="main-layout">
+    <!-- Left Column: Catalog + 3-Step Checkout -->
+    <section class="left-workspace">
+      <!-- Mode Tabs (Easy toggle between Picking Products & 3-Step Checkout) -->
+      <div class="workspace-tabs">
+        <button type="button" class="ws-tab active" data-view="catalog" id="tab-catalog">
+          <span class="ws-tab-num">🛒</span> Catálogo de Productos
+        </button>
+        <button type="button" class="ws-tab" data-view="checkout" id="tab-checkout">
+          <span class="ws-tab-num">3</span> Pasos para Comprar
+        </button>
+      </div>
+
+      <!-- VIEW 1: PRODUCT CATALOG -->
+      <div id="catalog-section" class="catalog-section card-surface">
+        <div class="catalog-header">
+          <div>
+            <h1 class="section-heading">Productos Disponibles</h1>
+            <p class="section-sub">Selecciona tus productos y agrégalos al carrito en un toque</p>
+          </div>
+          <div class="catalog-meta">
+            <span class="zone-chip">📍 Delivery exclusivo Guarenas &amp; Guatire</span>
+          </div>
+        </div>
+
+        <div id="products-grid" class="products-grid">
+          <!-- Populated dynamically by app.js -->
+        </div>
+
+        <div id="empty-products-state" class="empty-state hidden">
+          <p>No encontramos productos con esa búsqueda o categoría.</p>
+          <button type="button" class="btn-secondary" id="reset-filters-btn">Ver todos los productos</button>
+        </div>
+
+        <div class="catalog-footer-cta">
+          <button type="button" class="btn-go-checkout" id="go-to-checkout-btn">
+            Continuar a los 3 Pasos de Compra →
+          </button>
+        </div>
+      </div>
+
+      <!-- VIEW 2: 3-STEP CHECKOUT (Matching the uploaded mockup) -->
+      <div id="checkout-section" class="checkout-section card-surface hidden">
+        <!-- Steps Header Pill -->
+        <div class="steps-banner">
+          <span><strong>1.</strong> Paga por Pago Móvil</span>
+          <span class="step-arrow">→</span>
+          <span><strong>2.</strong> Confirma tu ubicación</span>
+          <span class="step-arrow">→</span>
+          <span><strong>3.</strong> Envía el comprobante por WhatsApp</span>
+        </div>
+
+        <div class="steps-timeline">
+          <!-- STEP 1: PAGO MOVIL -->
+          <div class="step-block">
+            <div class="step-marker-col">
+              <div class="step-circle step-blue">1</div>
+              <div class="step-line"></div>
+            </div>
+            <div class="step-content">
+              <h2 class="step-title">Pago Móvil / Datos de Pago</h2>
+
+              <!-- Store Pago Movil Info Banner -->
+              <div class="store-pagomovil-box">
+                <div class="sp-title">Datos para transferir Pago Móvil a la tienda:</div>
+                <div class="sp-grid">
+                  <div><span>Banco:</span> <strong id="store-pm-bank">Banesco (0134)</strong></div>
+                  <div><span>Cédula / RIF:</span> <strong id="store-pm-ci">V-20123456</strong></div>
+                  <div><span>Teléfono:</span> <strong id="store-pm-phone">0412-5550404</strong></div>
+                  <div><span>Total a Pagar:</span> <strong class="text-green" id="step1-total-bs">Bs. 0,00</strong></div>
+                </div>
+              </div>
+
+              <div class="pm-form-grid">
+                <div class="form-field">
+                  <label for="pm-bank">Banco</label>
+                  <select id="pm-bank">
+                    <option value="">Banco</option>
+                    <option value="Banesco (0134)">Banesco (0134)</option>
+                    <option value="Mercantil (0105)">Mercantil (0105)</option>
+                    <option value="Banco de Venezuela (0102)">Venezuela (0102)</option>
+                    <option value="BBVA Provincial (0108)">Provincial (0108)</option>
+                    <option value="BNC (0191)">BNC (0191)</option>
+                    <option value="Bancamiga (0172)">Bancamiga (0172)</option>
+                    <option value="Banco del Tesoro (0163)">Tesoro (0163)</option>
+                    <option value="Banplus (0174)">Banplus (0174)</option>
+                    <option value="Banco Plaza (0138)">Plaza (0138)</option>
+                    <option value="Bancaribe (0114)">Bancaribe (0114)</option>
+                    <option value="Exterior (0115)">Exterior (0115)</option>
+                  </select>
+                </div>
+                <div class="form-field">
+                  <label for="pm-ci">Cédula</label>
+                  <input type="text" id="pm-ci" placeholder="Ej. V-18456789" />
+                </div>
+                <div class="form-field">
+                  <label for="pm-phone">Teléfono</label>
+                  <input type="tel" id="pm-phone" placeholder="0412 874 8890" />
+                </div>
+                <div class="form-field">
+                  <label for="pm-amount">Monto Bs / $</label>
+                  <input type="text" id="pm-amount" placeholder="Bs. 0,00" />
+                </div>
+              </div>
+              <div class="pm-ref-row">
+                <label for="pm-ref">Últimos 4-6 dígitos de referencia (opcional):</label>
+                <input type="text" id="pm-ref" placeholder="Ej. 482910" maxlength="12" />
+              </div>
+            </div>
+          </div>
+
+          <!-- STEP 2: UBICACION PARA DELIVERY (GUARENAS - GUATIRE ONLY) -->
+          <div class="step-block">
+            <div class="step-marker-col">
+              <div class="step-circle step-blue">2</div>
+              <div class="step-line step-line-green"></div>
+            </div>
+            <div class="step-content">
+              <div class="step2-header">
+                <h2 class="step-title">Ubicación para Delivery</h2>
+                <span class="geofence-badge">Solo Guarenas &amp; Guatire</span>
+              </div>
+
+              <div class="gps-toolbar">
+                <button type="button" class="btn-gps" id="detect-gps-btn">
+                  📍 Usar mi ubicación GPS actual
+                </button>
+                <select id="sector-quick-select" class="sector-select" aria-label="Sectores de Guarenas y Guatire">
+                  <option value="">O elige tu sector en Guarenas / Guatire...</option>
+                  <optgroup label="Guarenas">
+                    <option value="10.4718,-66.6125|Guarenas - Centro / Pueblo">Guarenas - Centro / Pueblo</option>
+                    <option value="10.4775,-66.5970|Guarenas - Nueva Casarapa">Guarenas - Nueva Casarapa</option>
+                    <option value="10.4640,-66.6210|Guarenas - Trapichito">Guarenas - Trapichito</option>
+                    <option value="10.4680,-66.6310|Guarenas - Los Naranjos">Guarenas - Los Naranjos</option>
+                    <option value="10.4620,-66.6050|Guarenas - Menca de Leoni">Guarenas - Menca de Leoni</option>
+                    <option value="10.4830,-66.6180|Guarenas - Oropeza Castillo">Guarenas - Oropeza Castillo</option>
+                    <option value="10.4740,-66.5880|Guarenas - Ciudad Casarapa">Guarenas - Ciudad Casarapa</option>
+                  </optgroup>
+                  <optgroup label="Guatire">
+                    <option value="10.4738,-66.5415|Guatire - Centro / Pueblo">Guatire - Centro / Pueblo</option>
+                    <option value="10.4685,-66.5550|Guatire - Buenaventura / Villa Heroica">Guatire - Buenaventura / Villa Heroica</option>
+                    <option value="10.4790,-66.5330|Guatire - Castillejo">Guatire - Castillejo</option>
+                    <option value="10.4840,-66.5510|Guatire - El Ingenio">Guatire - El Ingenio</option>
+                    <option value="10.4630,-66.5350|Guatire - Las Rosas">Guatire - Las Rosas</option>
+                    <option value="10.4700,-66.5660|Guatire - La Vaquera / La Rosa">Guatire - La Vaquera / La Rosa</option>
+                  </optgroup>
+                </select>
+              </div>
+
+              <!-- Interactive Map Container -->
+              <div class="map-wrapper">
+                <div id="delivery-map" class="delivery-map"></div>
+                <div class="map-zone-tag">Zona permitida: Guarenas - Guatire</div>
+              </div>
+              <p id="gps-status-msg" class="gps-status-msg">Toca el mapa dentro del área verde, usa tu GPS o selecciona tu sector.</p>
+
+              <div class="form-field mt-sm">
+                <input
+                  type="text"
+                  id="gps-address-input"
+                  placeholder="Confirmar Ubicación GPS (Ej. Nueva Casarapa, Sector 3, Edif. B, Apto 2A)"
+                />
+              </div>
+            </div>
+          </div>
+
+          <!-- STEP 3: ENVIAR POR WHATSAPP -->
+          <div class="step-block step-block-last">
+            <div class="step-marker-col">
+              <div class="step-circle step-green">3</div>
+            </div>
+            <div class="step-content">
+              <button type="button" class="whatsapp-cta-btn" id="send-whatsapp-btn">
+                <span class="wa-icon-circle">
+                  <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12.03 2a9.95 9.95 0 00-8.46 15.22L2 22l4.94-1.53A9.97 9.97 0 1012.03 2zm5.82 14.12c-.25.7-1.43 1.34-1.97 1.41-.51.07-1.15.1-1.85-.12-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.27-5.06-4.47-.15-.2-1.21-1.61-1.21-3.07 0-1.46.76-2.18 1.03-2.48.27-.3.59-.37.79-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.25.6.85 2.07.92 2.22.07.15.12.33.02.53-.1.2-.15.33-.3.5-.15.18-.32.4-.45.54-.15.15-.31.31-.13.61.18.3.79 1.3 1.7 2.11 1.17 1.04 2.16 1.36 2.46 1.51.3.15.48.13.66-.08.18-.2.76-.88.96-1.18.2-.3.4-.25.68-.15.28.1 1.76.83 2.06.98.3.15.5.22.58.35.07.13.07.75-.18 1.45z"/>
+                  </svg>
+                </span>
+                <span class="wa-btn-texts">
+                  <strong>¡Listo! Finalizar Pedido y Enviar Comprobante por WhatsApp</strong>
+                  <small>Te enviaremos al WhatsApp para enviar el capture de Pago Móvil y confirmar tu ubicación</small>
+                </span>
+              </button>
+              <button type="button" class="back-catalog-link" id="back-to-catalog-btn">← Volver al catálogo para agregar más productos</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Right Column: Shopping Cart Sidebar (Matches mockup) -->
+    <aside class="cart-sidebar card-surface" id="cart-sidebar">
+      <div class="cart-header">
+        <h2>Carrito de Compras</h2>
+        <span class="cart-count-text" id="cart-count-text">(0 productos)</span>
+      </div>
+
+      <div id="cart-items-list" class="cart-items-list">
+        <!-- Populated dynamically -->
+      </div>
+
+      <div id="cart-empty-state" class="cart-empty-state">
+        <div class="empty-cart-icon">🛒</div>
+        <p>Tu carrito está vacío.</p>
+        <small>Agrega productos del catálogo para comenzar tu pedido.</small>
+      </div>
+
+      <div class="cart-summary">
+        <div class="summary-row">
+          <span>Subtotal</span>
+          <span id="cart-subtotal-usd">$0.00</span>
+        </div>
+        <div class="summary-row">
+          <span>Delivery <small>(Guarenas/Guatire)</small></span>
+          <span id="cart-delivery-usd">$1.50</span>
+        </div>
+        <div class="summary-divider"></div>
+        <div class="summary-total-row">
+          <span>Total</span>
+          <span class="total-usd" id="cart-total-usd">$0.00</span>
+        </div>
+        <div class="summary-bcv-box">
+          <div class="bcv-row">
+            <span>Total en Bolívares (Tasa BCV)</span>
+            <strong class="total-bs" id="cart-total-bs">Bs. 0,00</strong>
+          </div>
+          <div class="bcv-rate-note">
+            Tasa oficial BCV: <span id="cart-bcv-rate">Bs. 0,00</span> / $1
+          </div>
+        </div>
+
+        <button type="button" class="cart-checkout-btn" id="sidebar-checkout-btn">
+          Ir a Pagar (3 Pasos) →
+        </button>
+      </div>
+    </aside>
+  </main>
+
+  <!-- MODAL: CUSTOMER EASY REGISTRATION (6 Cartoon Food Avatars) -->
+  <div class="modal-backdrop hidden" id="account-modal" role="dialog" aria-modal="true" aria-labelledby="account-modal-title">
+    <div class="modal-card">
+      <button type="button" class="modal-close" data-close-modal="account-modal">&times;</button>
+      <div class="modal-header-center">
+        <span class="modal-badge">Registro Súper Fácil</span>
+        <h2 id="account-modal-title">¡Bienvenido a Inversiones A&amp;B 04!</h2>
+        <p>Regístrate en 10 segundos para guardar tus datos y hacer tus pedidos más rápido.</p>
+      </div>
+
+      <form id="customer-register-form" class="modal-form">
+        <div class="form-field">
+          <label for="cust-name">Nombre y Apellido</label>
+          <input type="text" id="cust-name" required placeholder="Ej. María González" />
+        </div>
+
+        <div class="form-field">
+          <label for="cust-ci">Cédula de Identidad</label>
+          <input type="text" id="cust-ci" required placeholder="Ej. V-24567890" />
+        </div>
+
+        <div class="form-field">
+          <label>Elige tu imagen favorita (caricatura de alimentos)</label>
+          <div class="avatar-grid" id="avatar-picker-grid">
+            <!-- 6 Cartoon Food Avatars injected by app.js -->
+          </div>
+        </div>
+
+        <div class="modal-actions">
+          <button type="submit" class="btn-primary-full">Guardar mi Perfil</button>
+          <button type="button" class="btn-text-danger hidden" id="logout-customer-btn">Cerrar sesión de este perfil</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: ADMIN LOGIN -->
+  <div class="modal-backdrop hidden" id="admin-login-modal" role="dialog" aria-modal="true">
+    <div class="modal-card modal-card-sm">
+      <button type="button" class="modal-close" data-close-modal="admin-login-modal">&times;</button>
+      <div class="modal-header-center">
+        <span class="modal-badge badge-navy">Dueño / Administrador</span>
+        <h2>Acceso Administrativo</h2>
+        <p>Ingresa el PIN de administrador para gestionar productos, precios, inventario y tasa BCV.</p>
+      </div>
+      <form id="admin-login-form" class="modal-form">
+        <div class="form-field">
+          <label for="admin-pin-input">PIN de Administrador</label>
+          <input type="password" id="admin-pin-input" required placeholder="PIN por defecto: 1234" />
+        </div>
+        <p class="hint-text">PIN inicial por defecto: <strong>1234</strong> (puedes cambiarlo dentro del panel).</p>
+        <button type="submit" class="btn-primary-full">Entrar al Panel Admin</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: FULL ADMIN PANEL -->
+  <div class="modal-backdrop hidden" id="admin-panel-modal" role="dialog" aria-modal="true">
+    <div class="modal-card modal-card-xl">
+      <div class="admin-panel-header">
+        <div>
+          <h2>Panel de Administrador — Inversiones A&amp;B 04</h2>
+          <p>Gestiona tu catálogo, precios, inventario, tasa BCV, pedidos y conexión en la nube.</p>
+        </div>
+        <button type="button" class="modal-close-inline" data-close-modal="admin-panel-modal">&times;</button>
+      </div>
+
+      <div class="admin-tabs">
+        <button type="button" class="admin-tab active" data-admin-tab="products">📦 Productos e Inventario</button>
+        <button type="button" class="admin-tab" data-admin-tab="bcv-config">💱 Tasa BCV y Tienda</button>
+        <button type="button" class="admin-tab" data-admin-tab="orders">🧾 Pedidos y Clientes</button>
+        <button type="button" class="admin-tab" data-admin-tab="cloud">☁️ Conectar Online (Público)</button>
+      </div>
+
+      <!-- TAB 1: PRODUCTS & INVENTORY -->
+      <div class="admin-tab-pane active" id="admin-pane-products">
+        <div class="admin-add-card">
+          <h3 id="admin-form-title">➕ Agregar Nuevo Producto</h3>
+          <form id="admin-product-form" class="admin-product-form">
+            <input type="hidden" id="prod-edit-id" value="" />
+            <div class="form-field">
+              <label for="prod-name">Nombre del producto</label>
+              <input type="text" id="prod-name" required placeholder="Ej. Harina Pan 1kg" />
+            </div>
+            <div class="form-field">
+              <label for="prod-category">Categoría</label>
+              <select id="prod-category" required>
+                <option value="Víveres">Víveres</option>
+                <option value="Confitería">Confitería</option>
+                <option value="Bebidas">Bebidas</option>
+                <option value="Combos / Ofertas">Combos / Ofertas</option>
+                <option value="Lácteos">Lácteos</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="prod-price">Precio ($ USD)</label>
+              <input type="number" id="prod-price" step="0.01" min="0.01" required placeholder="1.20" />
+            </div>
+            <div class="form-field">
+              <label for="prod-stock">Inventario (Stock)</label>
+              <input type="number" id="prod-stock" min="0" required placeholder="25" />
+            </div>
+            <div class="form-field">
+              <label for="prod-icon">Ícono / Emoji o URL de imagen</label>
+              <input type="text" id="prod-icon" placeholder="🌽 o https://..." />
+            </div>
+            <div class="form-field">
+              <label for="prod-file">O subir foto desde tu PC/Teléfono</label>
+              <input type="file" id="prod-file" accept="image/*" />
+            </div>
+            <div class="admin-form-btns">
+              <button type="submit" class="btn-primary" id="save-prod-btn">Guardar Producto</button>
+              <button type="button" class="btn-secondary hidden" id="cancel-edit-prod-btn">Cancelar edición</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="admin-table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Producto</th>
+                <th>Categoría</th>
+                <th>Precio ($)</th>
+                <th>Precio (Bs)</th>
+                <th>Inventario</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="admin-products-tbody">
+              <!-- Populated dynamically -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- TAB 2: BCV RATE & STORE SETTINGS -->
+      <div class="admin-tab-pane hidden" id="admin-pane-bcv-config">
+        <form id="admin-settings-form" class="settings-grid">
+          <div class="settings-card">
+            <h3>💱 Tasa Oficial BCV</h3>
+            <div class="form-field">
+              <label for="cfg-bcv-rate">Tasa actual (Bs. por 1 USD)</label>
+              <div class="input-with-btn">
+                <input type="number" id="cfg-bcv-rate" step="0.01" min="1" required />
+                <button type="button" class="btn-secondary" id="fetch-bcv-live-btn">🔄 Obtener Tasa BCV Hoy</button>
+              </div>
+              <small id="bcv-fetch-status" class="hint-text">Puedes actualizar automáticamente desde la API pública o escribirla manualmente.</small>
+            </div>
+            <div class="form-field">
+              <label for="cfg-delivery-fee">Costo de Delivery ($ USD)</label>
+              <input type="number" id="cfg-delivery-fee" step="0.10" min="0" required />
+            </div>
+          </div>
+
+          <div class="settings-card">
+            <h3>📲 WhatsApp y Datos de Pago Móvil</h3>
+            <div class="form-field">
+              <label for="cfg-wa-number">WhatsApp de la Empresa (con código país 58, sin +)</label>
+              <input type="text" id="cfg-wa-number" required placeholder="584125550404" />
+            </div>
+            <div class="form-field">
+              <label for="cfg-pm-bank">Banco Receptor Pago Móvil</label>
+              <input type="text" id="cfg-pm-bank" required placeholder="Banesco (0134)" />
+            </div>
+            <div class="form-field">
+              <label for="cfg-pm-ci">Cédula / RIF Receptor</label>
+              <input type="text" id="cfg-pm-ci" required placeholder="V-20123456" />
+            </div>
+            <div class="form-field">
+              <label for="cfg-pm-phone">Teléfono Receptor Pago Móvil</label>
+              <input type="text" id="cfg-pm-phone" required placeholder="0412-5550404" />
+            </div>
+          </div>
+
+          <div class="settings-card">
+            <h3>🔐 Seguridad Admin</h3>
+            <div class="form-field">
+              <label for="cfg-admin-pin">Nuevo PIN de Administrador</label>
+              <input type="text" id="cfg-admin-pin" required minlength="4" />
+            </div>
+            <button type="submit" class="btn-primary-full mt-sm">Guardar Configuración de Tienda</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- TAB 3: ORDERS & CUSTOMERS -->
+      <div class="admin-tab-pane hidden" id="admin-pane-orders">
+        <div class="orders-customers-grid">
+          <div>
+            <h3>🧾 Pedidos Enviados</h3>
+            <div id="admin-orders-list" class="admin-cards-list"></div>
+          </div>
+          <div>
+            <h3>👥 Clientes Registrados</h3>
+            <div id="admin-customers-list" class="admin-cards-list"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 4: CLOUD CONNECTION (SUPABASE) -->
+      <div class="admin-tab-pane hidden" id="admin-pane-cloud">
+        <div class="cloud-guide-box">
+          <h3>☁️ Conectar Base de Datos en Tiempo Real (Supabase Gratis)</h3>
+          <p>
+            Para que cualquier cliente desde su teléfono en Guarenas o Guatire vea los productos, precios e inventarios que tú publiques como administrador, conecta una cuenta gratuita de <strong>Supabase</strong> y sube esta carpeta a <strong>Netlify / Vercel</strong>.
+          </p>
+          <form id="cloud-config-form" class="cloud-form">
+            <div class="form-field">
+              <label for="cfg-sb-url">Supabase Project URL</label>
+              <input type="url" id="cfg-sb-url" placeholder="https://tuproyecto.supabase.co" />
+            </div>
+            <div class="form-field">
+              <label for="cfg-sb-key">Supabase Anon Public Key</label>
+              <input type="text" id="cfg-sb-key" placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6..." />
+            </div>
+            <div class="cloud-btns">
+              <button type="submit" class="btn-primary">Guardar y Sincronizar con la Nube</button>
+              <button type="button" class="btn-secondary" id="copy-sql-btn">📋 Copiar SQL para Supabase</button>
+            </div>
+            <p id="cloud-sync-status" class="hint-text"></p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast hidden"></div>
+
+  <!-- Leaflet JS -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
