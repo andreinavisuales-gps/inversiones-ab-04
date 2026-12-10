@@ -138,7 +138,7 @@ const DEFAULT_SETTINGS = {
   pmBank: "Banesco (0134)",
   pmCi: "V-20123456",
   pmPhone: "0412-5550404",
-  adminPin: "1234"
+  adminPin: "Andre80193.."
 };
 
 const STORAGE_KEYS = {
@@ -151,10 +151,16 @@ const STORAGE_KEYS = {
   cloud: "ab04_cloud_v1"
 };
 
+const savedSettings = loadJSON(STORAGE_KEYS.settings, {});
+if (savedSettings && savedSettings.adminPin === "1234") {
+  savedSettings.adminPin = DEFAULT_SETTINGS.adminPin;
+  saveJSON(STORAGE_KEYS.settings, savedSettings);
+}
+
 // 4. APP STATE
 let state = {
   products: loadJSON(STORAGE_KEYS.products, DEFAULT_PRODUCTS),
-  settings: { ...DEFAULT_SETTINGS, ...loadJSON(STORAGE_KEYS.settings, {}) },
+  settings: { ...DEFAULT_SETTINGS, ...savedSettings },
   cart: loadJSON(STORAGE_KEYS.cart, []),
   customer: loadJSON(STORAGE_KEYS.customer, null),
   customersList: loadJSON(STORAGE_KEYS.customersList, []),
@@ -540,7 +546,7 @@ function bindEvents() {
       document.getElementById("admin-login-modal").classList.add("hidden");
       openAdminPanel();
     } else {
-      showToast("PIN incorrecto. Intenta de nuevo.");
+      showToast("Contraseña incorrecta. Intenta de nuevo.");
     }
   });
 
@@ -1175,7 +1181,9 @@ async function syncFromSupabaseIfConfigured() {
         state.products = row.value;
         saveJSON(STORAGE_KEYS.products, state.products);
       } else if (row.key === "settings" && row.value) {
-        state.settings = { ...state.settings, ...row.value };
+        const merged = { ...state.settings, ...row.value };
+        if (merged.adminPin === "1234") merged.adminPin = DEFAULT_SETTINGS.adminPin;
+        state.settings = merged;
         saveJSON(STORAGE_KEYS.settings, state.settings);
       } else if (row.key === "customers" && Array.isArray(row.value)) {
         state.customersList = row.value;
